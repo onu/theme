@@ -1,0 +1,53 @@
+/**
+ * @name Stardom
+ * @description Stardom UI font, monospace code blocks, transparent backgrounds
+ * @version 1.0.0
+ */
+
+@font-face {
+  font-family: "Stardom";
+  src: url("https://raw.githubusercontent.com/onu/theme/main/fonts/Stardom-Regular.otf") format("opentype");
+  font-weight: 100 900; /* only one weight exists, so reuse it everywhere */
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-primary: "Stardom", Georgia, serif;
+  --font-display: "Stardom", Georgia, serif;
+  --font-headline: "Stardom", Georgia, serif;
+  --font-code: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+body, button, input, textarea, select {
+  font-family: var(--font-primary) !important;
+}
+
+/* code stays monospace for readability */
+code, pre, pre code, .hljs, [class*="codeLine"] {
+  font-family: var(--font-code) !important;
+  font-variant-ligatures: contextual;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+pre {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px;
+}
+
+/* transparent look */
+:root, .theme-dark, .theme-darker, .theme-midnight {
+  --background-primary: rgba(16, 16, 20, 0.45);
+  --background-secondary: rgba(12, 12, 16, 0.50);
+  --background-secondary-alt: rgba(12, 12, 16, 0.50);
+  --background-tertiary: rgba(8, 8, 12, 0.55);
+  --background-floating: rgba(16, 16, 20, 0.70);
+  --bg-base-primary: rgba(16, 16, 20, 0.45);
+  --bg-base-secondary: rgba(12, 12, 16, 0.50);
+  --bg-base-tertiary: rgba(8, 8, 12, 0.55);
+  --chat-background: transparent;
+}
+[class*="popout"], [class*="layer_"] [class*="menu"] {
+  backdrop-filter: blur(14px);
+}
