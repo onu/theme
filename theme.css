@@ -1,53 +1,120 @@
 /**
- * @name Stardom
- * @description Stardom UI font, monospace code blocks, transparent backgrounds
+ * @name Satoshi Black
+ * @description midnight base, Satoshi font, pure black + transparent panels
  * @version 1.0.0
+ * @author onu
  */
 
+/* base theme (live version, same code as the pasted file, auto-updated for Discord changes) */
+@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
+
+/* Satoshi, hosted in this repo: fonts/Satoshi-*.otf */
 @font-face {
-  font-family: "Stardom";
-  src: url("https://raw.githubusercontent.com/onu/theme/main/fonts/Stardom-Regular.otf") format("opentype");
-  font-weight: 100 900; /* only one weight exists, so reuse it everywhere */
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-Light.otf') format('opentype');
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-LightItalic.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-MediumItalic.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-Bold.otf') format('opentype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-BoldItalic.otf') format('opentype');
+  font-weight: 600 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-Black.otf') format('opentype');
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('https://raw.githubusercontent.com/onu/theme/main/fonts/Satoshi-BlackItalic.otf') format('opentype');
+  font-weight: 800 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+body {
+  /* fonts */
+  --font: 'Satoshi';
+  --code-font: 'JetBrains Mono', 'Cascadia Code', 'Cascadia Mono';
+  font-weight: 400;
+
+  /* transparency + blur */
+  --panel-blur: on;
+  --transparency-tweaks: on;
+  --remove-bg-layer: on;
+  --blur-amount: 16px;
+
+  /* cleaner layout */
+  --gap: 10px;
+  --border-thickness: 1px;
+}
 
 :root {
-  --font-primary: "Stardom", Georgia, serif;
-  --font-display: "Stardom", Georgia, serif;
-  --font-headline: "Stardom", Georgia, serif;
-  --font-code: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
-}
+  /* text: neutral greys, no blue tint */
+  --text-0: hsl(0, 0%, 0%);
+  --text-1: hsl(0, 0%, 96%);
+  --text-2: hsl(0, 0%, 84%);
+  --text-3: hsl(0, 0%, 70%);
+  --text-4: hsl(0, 0%, 50%);
+  --text-5: hsl(0, 0%, 34%);
 
-body, button, input, textarea, select {
-  font-family: var(--font-primary) !important;
-}
+  /* pure black, transparent */
+  --bg-1: hsla(0, 0%, 100%, 0.12);
+  --bg-2: hsla(0, 0%, 100%, 0.07);
+  --bg-3: hsla(0, 0%, 0%, 0.70);
+  --bg-4: hsla(0, 0%, 0%, 0.60);
+  --bg-floating: hsla(0, 0%, 0%, 0.85);
 
-/* code stays monospace for readability */
-code, pre, pre code, .hljs, [class*="codeLine"] {
-  font-family: var(--font-code) !important;
-  font-variant-ligatures: contextual;
-  font-size: 0.9em;
-  line-height: 1.5;
-}
-pre {
-  background: rgba(0, 0, 0, 0.35) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 8px;
-}
-
-/* transparent look */
-:root, .theme-dark, .theme-darker, .theme-midnight {
-  --background-primary: rgba(16, 16, 20, 0.45);
-  --background-secondary: rgba(12, 12, 16, 0.50);
-  --background-secondary-alt: rgba(12, 12, 16, 0.50);
-  --background-tertiary: rgba(8, 8, 12, 0.55);
-  --background-floating: rgba(16, 16, 20, 0.70);
-  --bg-base-primary: rgba(16, 16, 20, 0.45);
-  --bg-base-secondary: rgba(12, 12, 16, 0.50);
-  --bg-base-tertiary: rgba(8, 8, 12, 0.55);
-  --chat-background: transparent;
-}
-[class*="popout"], [class*="layer_"] [class*="menu"] {
-  backdrop-filter: blur(14px);
+  --hover: hsla(0, 0%, 100%, 0.06);
+  --active: hsla(0, 0%, 100%, 0.10);
+  --active-2: hsla(0, 0%, 100%, 0.14);
+  --message-hover: hsla(0, 0%, 100%, 0.03);
 }
