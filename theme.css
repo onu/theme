@@ -1,8 +1,7 @@
 /**
  * @name Satoshi Black
- * @description midnight base, Satoshi font, pure black + transparent panels
- * @version 1.0.0
- * @author onu
+ * @description midnight base, Satoshi, pure black + transparent, minimal / flat for coders
+ * @version 1.1.0
  */
 
 /* base theme (live version, same code as the pasted file, auto-updated for Discord changes) */
@@ -92,9 +91,22 @@ body {
   --remove-bg-layer: on;
   --blur-amount: 16px;
 
-  /* cleaner layout */
-  --gap: 10px;
+  /* flat, tight layout */
+  --gap: 4px;
   --border-thickness: 1px;
+  --animations: off;        /* no hover slide animations */
+  --custom-dms-icon: off;   /* default discord icon instead of the moon */
+  --custom-window-controls: off;
+}
+
+/* sharp corners */
+:root, body, #app-mount {
+  --radius-xxs: 0px !important;
+  --radius-xs: 0px !important;
+  --radius-sm: 2px !important;
+  --radius-md: 2px !important;
+  --radius-lg: 3px !important;
+  --radius-xl: 3px !important;
 }
 
 :root {
@@ -117,4 +129,35 @@ body {
   --active: hsla(0, 0%, 100%, 0.10);
   --active-2: hsla(0, 0%, 100%, 0.14);
   --message-hover: hsla(0, 0%, 100%, 0.03);
+
+  /* monochrome accent, no blue */
+  --accent-1: hsl(0, 0%, 92%);
+  --accent-2: hsl(0, 0%, 80%);
+  --accent-3: hsl(0, 0%, 72%);
+  --accent-4: hsl(0, 0%, 80%);
+  --accent-5: hsl(0, 0%, 60%);
+}
+
+/* ---- declutter ---- */
+
+/* DM sidebar: remove Nitro Home / Shop / Quests */
+li:has(a[href="/store"]),
+li:has(a[href="/shop"]),
+li:has(a[href="/quest-home"]) {
+  display: none !important;
+}
+
+/* chat bar: remove gift, sticker, GIF, apps (delete a line to bring one back) */
+button[aria-label="Send a gift"],
+button[aria-label="Open sticker picker"],
+button[aria-label="Open GIF picker"],
+button[aria-label="Apps"] {
+  display: none !important;
+}
+
+/* flat code blocks */
+.hljs {
+  background: var(--bg-4) !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
 }
